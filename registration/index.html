@@ -39,22 +39,6 @@
     <!-- 浏览器标签页上显示的标题 -->
     <title>Abstract Submission | Nonlinear PDEs and Applications 2027</title>
     <style>
-        @media (min-width: 701px) {
-            body { width: min(1000px, 96%); margin: 1.5rem auto; }
-            .banner > img { height: 140px; object-fit: cover; object-position: center bottom; }
-            .banner::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(90deg, rgba(0,0,0,.36), transparent 55%);
-            }
-            .conference-title { top: 18px; left: 24px; }
-            .conference-main-title { font-size: 36px; }
-            .conference-subtitle { font-size: 23px; }
-            .conference-year { font-size: 18px; }
-            .conference-details { right: 20px; bottom: 16px; font-size: 18px; }
-        }
-        table.navigation { margin-bottom: 1rem; }
         .submission { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; }
         .submission h2, .submission h3 { margin: 0 0 0.65rem; line-height: 1.22; text-shadow: none; }
         .submission h2 { font-size: 1.75rem; }
@@ -73,7 +57,6 @@
             padding: 0.68rem 1rem; border-radius: 4px; text-decoration: none; cursor: pointer;
         }
         .submission .action:hover { background: #16385c; color: white; }
-        .submission iframe { display: block; width: 100%; height: 1340px; border: none; }
         .submission section { min-width: 0; }
         footer { margin-top: 2.5rem; line-height: 1.5; }
         .submission [hidden] { display: none; }
@@ -104,7 +87,6 @@
             outline: 2px solid #2b4f81;
             outline-offset: 2px;
         }
-        .submission .email-fields { display: grid; gap: 0.9rem; }
         .submission label { display: block; color: #303f54; font-weight: bold; }
         .submission input, .submission textarea {
             display: block;
@@ -121,24 +103,25 @@
             line-height: 1.5;
         }
         .submission textarea { resize: vertical; }
-        .submission .email-fields button { justify-self: start; }
         .submission #draft { margin-top: 1.25rem; border-top: 1px solid #c4d1dd; padding-top: 1rem; }
         .submission #draft textarea { margin-bottom: 0.8rem; }
         .submission #draft .action { margin: 0 0.5rem 0.7rem 0; }
+        .submission #fields { min-width: 0; display: grid; gap: 1rem; }
+        .submission #fields button { justify-self: start; }
+        .submission #privacy { font-size: 0.92rem; margin: 0; }
+        .submission button:disabled { opacity: 0.7; cursor: wait; }
+        .submission #success, .submission #failure {
+            padding: 1rem 1.2rem; border-left: 4px solid #2b4f81; background: #edf2f7;
+        }
+        .submission #failure { margin-top: 1rem; border-color: #813c54; background: #f7eff2; }
+        .submission :is(#success, #failure, #draft) { scroll-margin-top: 1rem; }
+        .submission #draft { padding-bottom: 1.5rem; }
         @media (max-width: 820px) {
             .submission { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-            .submission iframe { height: 1500px; }
         }
         @media (max-width: 700px) {
-            .banner { min-height: 0; gap: 0.75rem; padding-block: 0.875rem; }
-            .conference-main-title { font-size: 1.55rem; }
-            .conference-subtitle { font-size: 1.05rem; }
-            .conference-details { font-size: 0.9rem; }
             .submission h2 { font-size: 1.5rem; }
-            .submission iframe {
-                margin-inline: calc(-1 * var(--gutter));
-                width: calc(100% + 2 * var(--gutter));
-            }
+            .submission #fields button { width: 100%; }
         }
     </style>
 </head>
@@ -223,7 +206,7 @@
 
             <td class="navigation">
                 <a title="Invited Speakers"
-                   href="../#invited-speakers">
+                   href="../speakers/">
                     Invited Speakers
                 </a>
             </td>
@@ -239,49 +222,59 @@
         <section aria-labelledby="submission-heading">
             <h2 id="submission-heading">Abstract Submission</h2>
             <div class="methods" role="group" aria-label="Submission method" hidden>
-                <button type="button" aria-controls="online" aria-pressed="true">Online form</button>
-                <button type="button" aria-controls="email" aria-pressed="false">Submit by email</button>
+                <button type="button" data-mode="online" aria-pressed="true">Online form</button>
+                <button type="button" data-mode="email" aria-pressed="false">Submit by email</button>
             </div>
-            <div id="online">
-                <p>Complete the five fields below and select <strong>Submit</strong>. If the form is blocked,
-                    <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u" target="_blank" rel="noopener noreferrer">open it in a new tab</a>
-                    or <a href="#email-instructions" id="email-link">submit by email</a>.</p>
-                <iframe title="Submit an abstract for Nonlinear PDEs and Applications 2027"
-                    src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u&amp;embed=true" allowfullscreen></iframe>
-            </div>
-            <div id="email" hidden>
-                <p>Fill in all five fields to prepare an email for the organising committee.
-                    Review the draft and select <strong>Send</strong> in your email app to complete your submission.</p>
-                <form class="email-fields" id="email-form" method="post">
-                    <label>Presenter’s full name
-                        <input id="presenter" autocomplete="name" required>
-                    </label>
-                    <label>University or institution
-                        <input id="affiliation" autocomplete="organization" required>
-                    </label>
-                    <label>Email address
-                        <input type="email" id="address" autocomplete="email" required>
-                    </label>
-                    <label>Title of the talk
-                        <input id="talk" required>
-                    </label>
-                    <label>Abstract
-                        <textarea id="abstract" rows="7" required></textarea>
-                    </label>
-                    <button class="action" type="submit">Prepare email</button>
+            <noscript>
+                <p>To submit without JavaScript, <a href="#email-instructions">email the organising committee</a>.</p>
+            </noscript>
+            <div id="entry" hidden>
+                <p id="online-note">All five fields are required. You may use LaTeX for mathematical expressions.</p>
+                <p id="email-note" hidden>Prepare a draft below, then review it and select <strong>Send</strong> in your email app. Your entries stay on this page until you open or copy the draft.</p>
+                <form id="abstract-form" method="post" action="https://submit-form.com/Cpa9ABug5">
+                    <fieldset id="fields">
+                        <label>Presenter’s full name
+                            <input id="presenter" name="Presenter" autocomplete="name" required>
+                        </label>
+                        <label>University or institution
+                            <input id="affiliation" name="Affiliation" autocomplete="organization" required>
+                        </label>
+                        <label>Email address
+                            <input id="address" type="email" name="email" autocomplete="email" required>
+                        </label>
+                        <label>Title of the talk
+                            <input id="talk" name="Talk title" required>
+                        </label>
+                        <label>Abstract
+                            <textarea id="abstract" name="Abstract" rows="8" required></textarea>
+                        </label>
+                        <input type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                        <input type="hidden" name="_email.subject" value="Armidale 2027 – Abstract submission">
+                        <p id="privacy">Online submissions are stored by <a href="https://formspark.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspark</a> and emailed to the organising committee for review and program planning.</p>
+                        <button class="action" type="submit" id="submit">Submit Abstract</button>
+                    </fieldset>
                 </form>
+                <div id="failure" hidden>
+                    <p role="alert" tabindex="-1">We couldn’t confirm your submission. Your entries are still here. Please use the email option below and mention that you tried to submit online.</p>
+                    <button type="button" class="action" id="fallback">Prepare email instead</button>
+                </div>
                 <div id="draft" hidden>
                     <h3 tabindex="-1">Review your draft</h3>
-                    <p id="review-note">Nothing has been sent yet. Open your email app, check that the full abstract is included and select <strong>Send</strong>.</p>
-                    <p>For long abstracts or webmail, copy the draft below and paste it into an email to
-                        <strong>ydu@une.edu.au, wni2@une.edu.au, zma20@une.edu.au</strong>.</p>
+                    <p id="review-note"></p>
+                    <p>For webmail, copy the draft into a new email addressed to <strong id="recipients"></strong>.</p>
                     <label>Email draft
                         <textarea rows="8" id="draft-text" readonly></textarea>
                     </label>
-                    <a class="action" id="open-email">Open email app</a>
                     <button class="action" id="copy-email" type="button">Copy draft</button>
+                    <a class="action" id="open-email">Open email app</a>
                     <p id="draft-status" role="status"></p>
                 </div>
+            </div>
+            <div id="success" hidden role="status">
+                <h3 tabindex="-1">Abstract submitted</h3>
+                <p>Thank you. Your abstract has been received. You do not need to send a copy by email.</p>
+                <p><strong id="receipt-title"></strong></p>
+                <button type="button" class="action" id="another">Submit another abstract</button>
             </div>
         </section>
 
@@ -290,8 +283,7 @@
             <p>Opening date<br><strong><time datetime="2026-12-16T00:00:00+11:00">16 December 2026</time></strong></p>
             <p>Deadline<br><strong><time datetime="2027-05-31T23:59:00+10:00">31 May 2027, 11:59 pm</time></strong><br>Armidale time</p>
             <h3 id="email-instructions">Submit by email</h3>
-            <p>If you cannot submit online, please email your name, affiliation, talk title
-                and abstract to the organising committee.</p>
+            <p>If you cannot submit online, select <strong>Submit by email</strong> to use the same details, or email your name, affiliation, talk title and abstract directly to the committee.</p>
             <a id="committee-mail" class="action" href="mailto:ydu@une.edu.au,wni2@une.edu.au,zma20@une.edu.au?subject=Armidale%202027%20%E2%80%93%20Abstract%20submission&amp;body=Presenter%3A%20%0D%0AUniversity%20or%20institution%3A%20%0D%0AEmail%3A%20%0D%0ATitle%20of%20the%20talk%3A%20%0D%0A%0D%0AAbstract%3A%0D%0A">Email the committee</a>
             <ul>
                 <li>Yihong Du<a href="mailto:ydu@une.edu.au">ydu@une.edu.au</a></li>
@@ -303,78 +295,152 @@
     <script>
     (() => {
         const byId = id => document.getElementById(id);
+        const form = byId('abstract-form');
+        const fields = byId('fields');
         const methods = document.querySelector('.methods');
-        const emailForm = byId('email-form');
+        const choices = methods.querySelectorAll('button');
+        const submit = byId('submit');
         const draft = byId('draft');
-        const message = byId('draft-text');
-        const status = byId('draft-status');
+        const text = byId('draft-text');
+        const mail = byId('committee-mail').getAttribute('href').split('?')[0];
+        const subject = form.elements.namedItem('_email.subject').value;
+        const values = ['presenter', 'affiliation', 'address', 'talk', 'abstract'].map(byId);
+        const failure = byId('failure');
+        const success = byId('success');
+        let online = true;
+        let sending = false;
 
-        function showMethod(id) {
-            for (const button of methods.querySelectorAll('button')) {
-                const panel = byId(button.getAttribute('aria-controls'));
-                panel.hidden = panel.id !== id;
-                button.setAttribute('aria-pressed', String(!panel.hidden));
+        function show(element) {
+            element.focus({preventScroll: true});
+            element.scrollIntoView({block: 'nearest'});
+        }
+
+        function clearDraft() {
+            draft.hidden = true;
+            text.value = '';
+            byId('open-email').removeAttribute('href');
+            byId('draft-status').textContent = '';
+        }
+
+        function choose(mode) {
+            if (sending) return;
+            online = mode === 'online';
+            for (const button of choices) {
+                button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+            }
+            byId('online-note').hidden = !online;
+            byId('privacy').hidden = !online;
+            byId('email-note').hidden = online;
+            submit.textContent = online ? 'Submit Abstract' : 'Prepare email';
+            failure.hidden = true;
+            clearDraft();
+        }
+
+        function prepareEmail() {
+            const [name, affiliation, email, title, abstract] = values.map(field => field.value.trim());
+            const body = [
+                'Presenter: ' + name, 'University or institution: ' + affiliation,
+                'Email: ' + email, 'Title of the talk: ' + title, '', 'Abstract:', abstract
+            ].join('\n');
+            text.value = body;
+            byId('recipients').textContent = mail.slice(7).split(',').join(', ');
+            const address = mail + '?subject=' + encodeURIComponent(subject);
+            const full = address + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+            const link = byId('open-email');
+            const long = full.length > 1800;
+            link.href = long ? address : full;
+            link.textContent = long ? 'Open addressed email' : 'Open email app';
+            byId('review-note').textContent = long
+                ? 'For this long abstract, copy the draft first. Open the addressed email, paste the draft and select Send. Only the addresses and subject are filled in automatically.'
+                : 'Nothing has been sent yet. Open your email app, check that the full abstract is included and select Send.';
+            draft.hidden = false;
+            show(draft.querySelector('h3'));
+        }
+
+        function busy(state) {
+            sending = state;
+            fields.disabled = state;
+            choices.forEach(button => button.disabled = state);
+            submit.textContent = state ? 'Submitting…' : 'Submit Abstract';
+            form.setAttribute('aria-busy', String(state));
+        }
+
+        async function sendOnline() {
+            const data = Object.fromEntries(new FormData(form));
+            busy(true);
+            failure.hidden = true;
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 30000);
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(data),
+                    credentials: 'omit',
+                    redirect: 'error',
+                    signal: controller.signal
+                });
+                if (!response.ok) throw new Error('Submission failed');
+                if (response.status !== 204) {
+                    const result = await response.json();
+                    if (result?.error || result?.success === false) throw new Error('Submission rejected');
+                }
+                byId('receipt-title').textContent = byId('talk').value.trim();
+                methods.hidden = true;
+                byId('entry').hidden = true;
+                success.hidden = false;
+                show(success.querySelector('h3'));
+            } catch {
+                failure.hidden = false;
+                show(failure.querySelector('p'));
+            } finally {
+                clearTimeout(timer);
+                busy(false);
             }
         }
-        methods.hidden = false;
-        for (const button of methods.querySelectorAll('button')) {
-            button.addEventListener('click', () => showMethod(button.getAttribute('aria-controls')));
-        }
-        byId('email-link').addEventListener('click', event => {
-            event.preventDefault();
-            showMethod('email');
-            byId('presenter').focus();
-        });
 
-        // Keep the draft in this page. Only the visitor can send it in their email app.
-        emailForm.addEventListener('input', event => {
+        choices.forEach(button => button.addEventListener('click', () => choose(button.dataset.mode)));
+        form.addEventListener('input', event => {
             event.target.setCustomValidity('');
-            draft.hidden = true;
-            byId('open-email').removeAttribute('href');
-            message.value = '';
+            clearDraft();
         });
-        emailForm.addEventListener('submit', event => {
+        form.addEventListener('submit', event => {
             event.preventDefault();
-            const fields = ['presenter', 'affiliation', 'address', 'talk', 'abstract'].map(byId);
-            const empty = fields.find(field => !field.value.trim());
+            if (sending || !success.hidden) return;
+            const empty = values.find(field => !field.value.trim());
             if (empty) {
                 empty.setCustomValidity('Please complete this field.');
                 empty.reportValidity();
                 return;
             }
-            const [name, affiliation, email, title, abstract] = fields.map(field => field.value.trim());
-            const subject = 'Armidale 2027 – Abstract submission';
-            const body = [
-                'Presenter: ' + name, 'University or institution: ' + affiliation,
-                'Email: ' + email, 'Title of the talk: ' + title, '',
-                'Abstract:', abstract
-            ].join('\n');
-            message.value = 'Subject: ' + subject + '\n\n' + body;
-            const mail = byId('committee-mail').getAttribute('href').split('?')[0];
-            const url = mail + '?subject=' + encodeURIComponent(subject)
-                + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
-            const open = byId('open-email');
-            // Some email apps truncate long links. Always keep a plain-text copy available.
-            const longDraft = url.length > 1800;
-            open.href = longDraft ? mail + '?subject=' + encodeURIComponent(subject) : url;
-            open.textContent = longDraft ? 'Open addressed email' : 'Open email app';
-            byId('review-note').textContent = longDraft
-                ? 'Copy the full draft first. Open the addressed email, paste your draft and select Send. The link only fills in the recipients and subject for long abstracts.'
-                : 'Nothing has been sent yet. Open your email app, check that the full abstract is included and select Send.';
-            status.textContent = '';
-            draft.hidden = false;
-            draft.querySelector('h3').focus();
+            if (online) sendOnline();
+            else prepareEmail();
+        });
+        byId('fallback').addEventListener('click', () => {
+            choose('email');
+            form.requestSubmit();
+        });
+        byId('another').addEventListener('click', () => {
+            form.reset();
+            choose('online');
+            success.hidden = true;
+            methods.hidden = false;
+            byId('entry').hidden = false;
+            byId('presenter').focus();
         });
         byId('copy-email').addEventListener('click', async () => {
+            const status = byId('draft-status');
             try {
-                await navigator.clipboard.writeText(message.value);
+                await navigator.clipboard.writeText(text.value);
                 status.textContent = 'Draft copied. Paste it into your email and select Send.';
             } catch {
-                message.focus();
-                message.select();
+                text.focus();
+                text.select();
                 status.textContent = 'Copy the selected text, paste it into your email and select Send.';
             }
         });
+        methods.hidden = false;
+        byId('entry').hidden = false;
     })();
     </script>
 
