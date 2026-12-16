@@ -38,6 +38,40 @@
 
     <!-- 浏览器标签页上显示的标题 -->
     <title>Abstract Submission | Nonlinear PDEs and Applications 2027</title>
+    <style>
+        .submission {
+            width: 90%;
+            margin: 2rem auto;
+        }
+
+        .submission p, .submission h2, .submission dl {
+            width: auto;
+            margin: 0 0 1rem;
+        }
+
+        .submission p, .submission dl { font-size: 1.05rem; line-height: 1.55; }
+        .submission a { color: #2b4f81; }
+        .submission dl { padding: 1rem 1.25rem; background: #eef3f8; }
+        .submission dl div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 1rem;
+            padding: 0.2rem 0;
+        }
+        .submission dt { font-weight: bold; min-width: 16rem; }
+        .submission dd { margin: 0; }
+        .submission iframe {
+            display: block;
+            width: 100%;
+            height: 85vh;
+            border: 1px solid #dce2e9;
+            box-sizing: border-box;
+            margin: 1.2rem 0;
+        }
+        .submission .window-status { font-weight: bold; color: #813c54; }
+        .submission h2 { font-size: 2rem; line-height: 1.3; }
+        footer { margin-top: 3rem; }
+    </style>
 </head>
 
 
@@ -72,8 +106,7 @@
         <!-- 右下角会议日期和地点 -->
         <div class="conference-details">
 
-            <!-- 修改：确定会议日期后替换下面文字 -->
-            <strong>Dates to be announced</strong><br>
+            <strong>2–6 August 2027</strong><br>
 
             University of New England<br>
             Armidale, Australia
@@ -120,9 +153,9 @@
             </td>
 
             <td class="navigation">
-                <a title="Conference Flyer"
-                   href="../flyer">
-                    Flyer
+                <a title="Invited Speakers"
+                   href="../#invited-speakers">
+                    Invited Speakers
                 </a>
             </td>
 
@@ -133,117 +166,56 @@
     <!-- =========================================================
          Abstract Submission 页面正文
          ========================================================= -->
-    <h2>Abstract Submission</h2>
+    <main class="submission">
+        <h2>Abstract Submission</h2>
+        <dl>
+            <div>
+                <dt>Abstract submission opens</dt>
+                <dd><time datetime="2026-12-20T00:00:00+11:00">20 December 2026</time></dd>
+            </div>
+            <div>
+                <dt>Abstract submission deadline</dt>
+                <dd><time datetime="2027-05-31T23:59:00+10:00">31 May 2027, 11:59 pm</time> (Armidale time)</dd>
+            </div>
+        </dl>
+        <p>Please submit one abstract per talk. Include the presenter’s full name, university
+            or institution, email address, talk title and abstract. You may use LaTeX notation
+            for mathematical expressions.</p>
+        <p class="window-status" id="submission-status" aria-live="polite"></p>
+        <div id="submission-form"></div>
+        <template id="form-embed">
+            <iframe title="Submit an abstract for Nonlinear PDEs and Applications 2027"
+                    src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u&amp;embed=true"
+                    allowfullscreen></iframe>
+        </template>
+        <p><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u" target="_blank" rel="noopener noreferrer">Open the submission form in a new tab</a>.
+            No Microsoft account is required.</p>
+        <p>For help with your submission, please
+            <a href="../#contact">contact the organising committee</a>.</p>
+    </main>
+    <script>
+        // Microsoft Forms controls acceptance. Show the form here during the same period.
+        const [opens, deadline] = Array.from(document.querySelectorAll('.submission time'),
+            time => Date.parse(time.dateTime));
+        const statusLine = document.getElementById('submission-status');
+        const container = document.getElementById('submission-form');
 
-    <p>
-        To propose a contributed talk, please prepare a title and an abstract.
-        We will post submission instructions here when submissions open.
-    </p>
-
-
-    <!-- =========================================================
-         重要日期
-         确定日期后修改右侧内容
-         ========================================================= -->
-    <h2>Important Dates</h2>
-
-    <table style="
-        width: 100%;
-        max-width: 750px;
-        margin-left: auto;
-        margin-right: auto;
-        border-collapse: collapse;
-        margin-bottom: 30px;
-    ">
-
-        <tr>
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-                font-weight: bold;
-            ">
-                Abstract submission opens
-            </td>
-
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-            ">
-                To be announced
-            </td>
-        </tr>
-
-        <tr>
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-                font-weight: bold;
-            ">
-                Abstract submission deadline
-            </td>
-
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-            ">
-                To be announced
-            </td>
-        </tr>
-
-    </table>
-
-
-    <!-- =========================================================
-         Google Form 摘要提交表
-         
-         以后建立好 Google Form 后：
-         1. 在 Google Form 右上角点击 Send
-         2. 选择 <> Embed HTML
-         3. 复制 iframe 代码
-         4. 用新的 iframe 替换下面注释中的示例
-         ========================================================= -->
-
-    <!--
-    <iframe
-        class="registration"
-        src="在这里粘贴Google Form的嵌入链接"
-        width="100%"
-        height="1600"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0">
-        Loading...
-    </iframe>
-    -->
-
-
-    <!-- =========================================================
-         在摘要提交尚未开放时显示的提示
-         Google Form 开放以后，可以删除下面这一段
-         ========================================================= -->
-    <p style="
-        text-align: center;
-        padding: 25px;
-        margin-top: 30px;
-        margin-bottom: 30px;
-        background-color: #f3f3f3;
-        border: 1px solid #dddddd;
-        border-radius: 4px;
-    ">
-        <strong>Abstract submission is not yet open.</strong><br>
-        Please check this page again for updates.
-    </p>
-
-
-    <!-- =========================================================
-         联系方式
-         ========================================================= -->
-    <h2>Enquiries</h2>
-
-    <p>
-        For questions about abstract submission, please
-        <a href="../#contact">contact the organising committee</a>.
-    </p>
+        function displayForm() {
+            const now = Date.now();
+            if (now < opens) {
+                statusLine.textContent = 'The form will appear here on 20 December 2026 at midnight (Armidale time).';
+                setTimeout(displayForm, Math.min(opens - now, 86400000));
+            } else if (now >= deadline + 60000) {
+                statusLine.textContent = 'Abstract submissions have closed.';
+            } else {
+                statusLine.textContent = '';
+                if (!container.firstChild) {
+                    container.append(document.getElementById('form-embed').content.cloneNode(true));
+                }
+            }
+        }
+        displayForm();
+    </script>
 
 
     <!-- =========================================================
