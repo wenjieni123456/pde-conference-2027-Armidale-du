@@ -40,7 +40,13 @@
     <title>Abstract Submission | Nonlinear PDEs and Applications 2027</title>
     <style>
         body { width: min(1000px, 96%); margin: 1.5rem auto; }
-        .banner > img { height: 140px; object-fit: cover; object-position: center 61%; }
+        .banner > img { height: 140px; object-fit: cover; object-position: center bottom; }
+        .banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,.36), transparent 55%);
+        }
         .conference-title { top: 18px; left: 24px; }
         .conference-main-title { font-size: 36px; }
         .conference-subtitle { font-size: 23px; }
