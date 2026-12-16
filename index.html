@@ -69,7 +69,7 @@
             border-top: 1px solid #dce2e9;
             padding-top: 1.25rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
             gap: 1.5rem 3rem;
         }
 
@@ -91,16 +91,56 @@
         .contacts { width: auto; margin: 0.25rem 0 0; }
         .contacts li {
             display: grid;
-            grid-template-columns: 7rem auto;
+            grid-template-columns: min(7rem, 38%) minmax(0, 1fr);
             font-size: 0.925rem;
             line-height: 1.7;
         }
         footer { margin-top: 3rem; }
 
-        @media only screen and (max-width: 700px) {
-            .speakers {
-                column-count: 1;
-            }
+        .conference-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-block: 1.75rem;
+        }
+        .conference-actions a {
+            padding: 0.75rem 1.5rem;
+            background: #2b4f81;
+            color: white;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+        }
+        .conference-actions a:hover { background: #183b66; }
+
+        .conference-dates {
+            max-width: 750px;
+            border-collapse: collapse;
+        }
+        .conference-dates tr { border-bottom: 1px solid #d4dae1; }
+        .conference-dates th, .conference-dates td { padding: 0.75rem; }
+        .conference-dates th { font-weight: bold; }
+
+        @media (max-width: 700px) {
+            .speakers { columns: 1; }
+            .topics, .speakers, .speaker-note, .conference-info { width: 100%; }
+            .topics li { list-style-position: outside; margin-left: 1.2rem; }
+            .topics li::marker { color: #813c54; }
+            .speakers li { padding-block: 0.8rem; }
+            .speakers strong { margin-bottom: 0.15rem; }
+            .contacts li { align-items: center; padding-block: 0.35rem; }
+            .conference-info { grid-template-columns: minmax(0, 1fr); }
+            .conference-info p, .contacts li { font-size: 1rem; }
+            .conference-info a { display: inline-block; padding-block: 0.25rem; }
+        }
+        @media (max-width: 520px) {
+            .conference-actions a { flex: 1 1 100%; }
+            .conference-dates, .conference-dates tbody { display: block; }
+            .conference-dates tr { display: grid; padding: 0.75rem 0; gap: 0.15rem; }
+            .conference-dates th, .conference-dates td { padding: 0; }
+            .conference-dates td { color: #2b4f81; }
         }
     </style>
 </head>
@@ -226,36 +266,9 @@
         We will publish the full program closer to the conference.
     </p>
 
-    <p style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
-
-        <a href="registration/"
-           style="
-               display: inline-block;
-               padding: 12px 24px;
-               margin: 6px;
-               background-color: #2b4f81;
-               color: white;
-               text-decoration: none;
-               border-radius: 4px;
-               font-weight: bold;
-           ">
-            Submit Abstract
-        </a>
-
-        <a href="program"
-           style="
-               display: inline-block;
-               padding: 12px 24px;
-               margin: 6px;
-               background-color: #2b4f81;
-               color: white;
-               text-decoration: none;
-               border-radius: 4px;
-               font-weight: bold;
-           ">
-            Conference Program
-        </a>
-
+    <p class="conference-actions">
+        <a href="registration/">Submit Abstract</a>
+        <a href="program">Conference Program</a>
     </p>
 
 
@@ -264,66 +277,19 @@
          ========================================================= -->
     <h2>Important Dates</h2>
 
-    <table style="
-        width: 100%;
-        max-width: 750px;
-        margin-left: auto;
-        margin-right: auto;
-        border-collapse: collapse;
-        margin-bottom: 30px;
-    ">
-
+    <table class="conference-dates" aria-label="Important dates">
         <tr>
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-                font-weight: bold;
-            ">
-                Abstract submission opens
-            </td>
-
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-            ">
-                <time datetime="2026-12-16">16 December 2026</time>
-            </td>
+            <th scope="row">Abstract submission opens</th>
+            <td><time datetime="2026-12-16">16 December 2026</time></td>
         </tr>
-
         <tr>
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-                font-weight: bold;
-            ">
-                Abstract submission deadline
-            </td>
-
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-            ">
-                <time datetime="2027-05-31">31 May 2027</time>
-            </td>
+            <th scope="row">Abstract submission deadline</th>
+            <td><time datetime="2027-05-31">31 May 2027</time></td>
         </tr>
-
         <tr>
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-                font-weight: bold;
-            ">
-                Conference dates
-            </td>
-
-            <td style="
-                padding: 12px;
-                border-bottom: 1px solid #cccccc;
-            ">
-                2–6 August 2027
-            </td>
+            <th scope="row">Conference dates</th>
+            <td><time datetime="2027-08-02">2</time>–<time datetime="2027-08-06">6 August 2027</time></td>
         </tr>
-
     </table>
 
 
@@ -459,7 +425,8 @@
         <div>
             <h2>Host Institution</h2>
             <p>University of New England<br>
-                Armidale, New South Wales, Australia
+                Armidale, New South Wales, Australia<br>
+                <a href="https://www.une.edu.au/">www.une.edu.au</a>
             </p>
         </div>
     </section>
