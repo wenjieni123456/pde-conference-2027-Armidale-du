@@ -63,6 +63,33 @@
             margin-left: 0.2em;
         }
 
+        .conference-info {
+            width: 90%;
+            margin: 2.5rem auto 0;
+            border-top: 1px solid #dce2e9;
+            padding-top: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+            gap: 1.5rem 3rem;
+        }
+
+        .conference-info h2 {
+            font-size: 1.05rem;
+            line-height: 1.4;
+            margin: 0 0 0.35rem;
+            text-shadow: none;
+        }
+
+        .conference-info p {
+            font-size: 0.925rem;
+            line-height: 1.55;
+            width: auto;
+            margin: 0;
+        }
+
+        .conference-info a { color: #2b4f81; }
+        footer { margin-top: 3rem; }
+
         @media only screen and (max-width: 700px) {
             .speakers {
                 column-count: 1;
@@ -103,7 +130,7 @@
 
     <!-- 右下角会议日期和地点 -->
     <div class="conference-details">
-        <strong>Dates to be announced</strong><br>
+        <strong>2–6 August 2027</strong><br>
         University of New England<br>
         Armidale, Australia
     </div>
@@ -148,9 +175,9 @@
             </td>
 
             <td class="navigation">
-                <a title="Conference Flyer"
-                   href="flyer">
-                    Flyer
+                <a title="Invited Speakers"
+                   href="#invited-speakers">
+                    Invited Speakers
                 </a>
             </td>
 
@@ -166,7 +193,7 @@
     <p>
         The <strong>Conference on Nonlinear Partial Differential Equations
         and Applications 2027</strong> will be held at the
-        <strong>University of New England</strong> in Armidale, Australia.
+        <strong>University of New England</strong> in Armidale, Australia, from 2 to 6 August 2027.
         The conference will bring together researchers working in nonlinear
         partial differential equations and related areas.
     </p>
@@ -214,8 +241,8 @@
     <h2>Abstract Submission and Program</h2>
 
     <p>
-        We will post abstract submission instructions and the conference
-        program here.
+        Abstract submissions open on 20 December 2026 and close on 31 May 2027.
+        We will publish the full program closer to the conference.
     </p>
 
     <p style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
@@ -253,8 +280,6 @@
 
     <!-- =========================================================
          重要日期
-         目前都没有确定，所以使用 To be announced
-         确定以后，只需修改右侧文字
          ========================================================= -->
     <h2>Important Dates</h2>
 
@@ -280,7 +305,7 @@
                 padding: 12px;
                 border-bottom: 1px solid #cccccc;
             ">
-                To be announced
+                <time datetime="2026-12-20">20 December 2026</time>
             </td>
         </tr>
 
@@ -297,7 +322,7 @@
                 padding: 12px;
                 border-bottom: 1px solid #cccccc;
             ">
-                To be announced
+                <time datetime="2027-05-31">31 May 2027</time>
             </td>
         </tr>
 
@@ -314,7 +339,7 @@
                 padding: 12px;
                 border-bottom: 1px solid #cccccc;
             ">
-                To be announced
+                2–6 August 2027
             </td>
         </tr>
 
@@ -326,39 +351,53 @@
     <p class="speaker-note"><strong>※</strong> To be confirmed</p>
 
     <ul class="speakers">
+        <li><strong>Ben Andrews<sup title="To be confirmed">※</sup></strong> The Australian National University</li>
         <li><strong>Hongkai Cao<sup title="To be confirmed">※</sup></strong> Shandong University</li>
         <li><strong>Chiun-Chuan Chen</strong> National Taiwan University</li>
         <li><strong>Huyuan Chen</strong> Fudan University</li>
         <li><strong>Michel Chipot</strong> University of Zurich</li>
+        <li><strong>Florica Cîrstea<sup title="To be confirmed">※</sup></strong> The University of Sydney</li>
+        <li><strong>Julie Clutterbuck<sup title="To be confirmed">※</sup></strong> Monash University</li>
         <li><strong>Weiwei Ding</strong> South China Normal University</li>
         <li><strong>Serena Dipierro</strong> The University of Western Australia</li>
+        <li><strong>Arnaud Ducrot<sup title="To be confirmed">※</sup></strong> Université Le Havre Normandie</li>
+        <li><strong>Xuan Duong<sup title="To be confirmed">※</sup></strong> Macquarie University</li>
+        <li><strong>Jian Fang<sup title="To be confirmed">※</sup></strong> Harbin Institute of Technology</li>
         <li><strong>Thomas Giletti<sup title="To be confirmed">※</sup></strong> Université Clermont Auvergne</li>
+        <li><strong>Quentin Griette<sup title="To be confirmed">※</sup></strong> Université Le Havre Normandie</li>
         <li><strong>Changfeng Gui</strong> University of Macau</li>
         <li><strong>Gaoyue Guo<sup title="To be confirmed">※</sup></strong> CentraleSupélec, Université Paris-Saclay</li>
+        <li><strong>Hongjun Guo<sup title="To be confirmed">※</sup></strong> Tongji University</li>
         <li><strong>Zihua Guo</strong> Monash University</li>
         <li><strong>Yuki Kaneko</strong> Kanto Gakuin University</li>
         <li><strong>Hao Kang</strong> Tianjin University</li>
         <li><strong>Adrian King-Yeung Lam</strong> The Ohio State University</li>
         <li><strong>Ji Li</strong> Macquarie University</li>
+        <li><strong>Xing Liang<sup title="To be confirmed">※</sup></strong> University of Science and Technology of China</li>
         <li><strong>Jiakun Liu</strong> The University of Sydney</li>
         <li><strong>Yuan Lou</strong> Shanghai Jiao Tong University</li>
+        <li><strong>Hiroshi Matano<sup title="To be confirmed">※</sup></strong> Meiji University</li>
         <li><strong>James McCoy</strong> RMIT University</li>
         <li><strong>Ming Mei</strong> Jiangxi Normal University</li>
         <li><strong>Hirokazu Ninomiya</strong> Meiji University</li>
         <li><strong>Giorgio Poggesi</strong> Adelaide University</li>
         <li><strong>Fernando Quirós</strong> Universidad Autónoma de Madrid</li>
         <li><strong>Julio D. Rossi</strong> Universidad Torcuato Di Tella</li>
+        <li><strong>Luca Rossi<sup title="To be confirmed">※</sup></strong> Sapienza University of Rome</li>
         <li><strong>Shigui Ruan</strong> University of Miami</li>
         <li><strong>Wenxian Shen</strong> Auburn University</li>
         <li><strong>Junping Shi</strong> William &amp; Mary</li>
         <li><strong>Mat Simpson</strong> Queensland University of Technology</li>
         <li><strong>Masaharu Taniguchi</strong> Okayama University</li>
+        <li><strong>Susanna Terracini<sup title="To be confirmed">※</sup></strong> University of Turin</li>
+        <li><strong>Neil Trudinger<sup title="To be confirmed">※</sup></strong> The Australian National University</li>
         <li><strong>Enrico Valdinoci</strong> The University of Western Australia</li>
         <li><strong>Hoang-Hung Vo</strong> International University, VNU-HCM</li>
         <li><strong>Chuncheng Wang</strong> Harbin Institute of Technology</li>
         <li><strong>Hao Wang<sup title="To be confirmed">※</sup></strong> University of Alberta</li>
         <li><strong>Kelei Wang<sup title="To be confirmed">※</sup></strong> Wuhan University</li>
         <li><strong>Mingxin Wang<sup title="To be confirmed">※</sup></strong> Shanxi University</li>
+        <li><strong>Rong Wang<sup title="To be confirmed">※</sup></strong> Lanzhou University</li>
         <li><strong>Xu-Jia Wang</strong> Westlake University</li>
         <li><strong>Xuefeng Wang</strong> The Chinese University of Hong Kong, Shenzhen</li>
         <li><strong>Zhi-An Wang</strong> The Hong Kong Polytechnic University</li>
@@ -371,6 +410,8 @@
         <li><strong>Mingmin Zhang</strong> University of Science and Technology of China</li>
         <li><strong>Tonghua Zhang</strong> Swinburne University of Technology</li>
         <li><strong>Xiao-Qiang Zhao</strong> Memorial University of Newfoundland</li>
+        <li><strong>Huaiping Zhu<sup title="To be confirmed">※</sup></strong> York University</li>
+        <li><strong>Xingfu Zou<sup title="To be confirmed">※</sup></strong> Western University</li>
     </ul>
 
 
@@ -426,54 +467,20 @@
     -->
 
 
-    <!-- =========================================================
-         联系方式
-         请把电子邮箱改成会议实际使用的邮箱
-         ========================================================= -->
-    <h2 id="contact">Contact</h2>
-
-    <p>
-        For enquiries about the conference, please contact the organising
-        committee.
-    </p>
-
-    <p>
-        <!-- 修改：把下面的邮箱换成会议邮箱或你的 UNE 邮箱 -->
-
-        Email:
-        <a href="mailto:wni2@une.edu.au">
-            wni2@une.edu.au
-        </a>
-    </p>
-
-
-    <!-- =========================================================
-         主办或支持单位
-         现在先不使用原模板中的小猫图片
-         ========================================================= -->
-    <h2>Host Institution</h2>
-
-    <p style="text-align: center;">
-        <strong>University of New England</strong><br>
-        Armidale, New South Wales, Australia
-    </p>
-
-    <!--
-    以后如果需要加入 UNE Logo：
-
-    1. 把 UNE Logo 图片上传到 assets 文件夹；
-    2. 假设文件名为 une-logo.png；
-    3. 删除本注释，并加入：
-
-    <p style="text-align: center;">
-        <img src="assets/une-logo.png"
-             alt="University of New England"
-             style="max-width: 280px;">
-    </p>
-
-    使用 UNE Logo 前最好确认符合 UNE 的品牌使用规定。
-    -->
-
+    <section class="conference-info" aria-label="Conference information">
+        <div>
+            <h2 id="contact">Contact</h2>
+            <p>Organising Committee<br>
+                <a href="mailto:wni2@une.edu.au">wni2@une.edu.au</a>
+            </p>
+        </div>
+        <div>
+            <h2>Host Institution</h2>
+            <p>University of New England<br>
+                Armidale, New South Wales, Australia
+            </p>
+        </div>
+    </section>
 
     <!-- =========================================================
          网页底部
