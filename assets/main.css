@@ -32,9 +32,12 @@ body{
     text-align:left;
     font-family:'Roboto',sans-serif;
     font-size:1em;
-    line-height:1.5em;
-    margin: 60px auto;
-    width: 1000px;
+    margin: clamp(1rem, 4vw, 60px) auto;
+    width: min(1000px, 94%);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 a{color: #b8860b; text-decoration:none;}
@@ -42,14 +45,14 @@ a.current{color: #52739e;}
 a.current:hover{color: #e82945;}
 a:hover{color: #b2132e;}
 a:active{color: #e82945;}
-h1,h2,h3,h4{clear:left; color: #813c54; margin:1.5em 0em 1em 0em; font-family:'Roboto Slab',serif; text-shadow: 1px 1px 2px #d0d0d0;}
+h1,h2,h3,h4{line-height:1.22; clear:left; color: #813c54; margin:1.5em 0em 1em 0em; font-family:'Roboto Slab',serif; text-shadow: 1px 1px 2px #d0d0d0;}
 h1{font-size:2.67em;}
 h2{font-size:2.00em;}
 h3{font-size:1.67em;}
 h4{font-size:1.33em;}
-p{list-style:none; margin:24px auto 24px auto; padding:0px; width:900px; text-align:left;}
+p{list-style:none; margin:24px auto 24px auto; padding:0px; width:90%; max-width:900px; text-align:left;}
 li a, p a {text-decoration:underline; text-decoration-color:#b8860b;}
-ul{list-style:none; margin:24px auto 24px auto; padding:0px; width:800px; text-align:left;}
+ul{list-style:none; margin:24px auto 24px auto; padding:0px; width:80%; max-width:800px; text-align:left;}
 ul li{list-style:none; margin:0px auto 0px auto; padding:0px; text-align:left;}
 i,em{font-style:italic;}
 b,strong{font-weight:bold;}
@@ -64,9 +67,8 @@ sub{
     line-height: 0;
 }
 table{
-    width: 1000px;
+    width: 100%;
     margin: 12px auto 24px auto;
-    float: center;
     /* UNCOMMENT THIS FOR DEBUGGING THE ALIGNMENT */
     /*border: 1px solid black;*/
 }
@@ -85,10 +87,6 @@ th,td{
 .title1{color: #b2132e; text-shadow: 1px 1px 3px #c0c0c0;} 
 .title2{color: #52739e; text-shadow: 1px 1px 3px #c0c0c0;}
 .year{color: #505050; font-size:0.67em; font-weight: lighter;}
-
-/* Navigation Links (Home, Registration, etc) */
-table.navigation{width:800px;}
-td.navigation{font-size:1.67em; white-space:nowrap; width:20%; text-align:center; vertical-align:middle; padding:0px 0px 0px 0px;}
 
 /* Sponsor Images */
 table.sponsors{width:800px;}
@@ -115,17 +113,7 @@ table.flyers{width:800px;}
 td.flyer{white-space:nowrap; width:50%; text-align:center; vertical-align:middle; padding:0px 0px 0px 0px;}
 td.sponsor img{width: 100%}
 
-footer{font-size:0.875em; margin-top:12em; text-align:center;}
-
-/* My hacky way of making the site mobile-friendly */
-@media only screen and (max-width: 1100px) {
-    h2{font-size:3.00em;}
-    p{font-size:1.5em; line-height:1.5em;}
-    th,td,tr{font-size:1.5em; line-height:1.5em;}
-    td.date{font-size:1em; padding-top:0.5em;}
-    td.navigation{font-size:1.5em; padding:0px 20px 0px 20px;}
-    table.footer{font-size:0.33em;}
-}
+footer{font-size:0.875em; margin-top:3rem; text-align:center;}
 
 /* =========================================================
    新的会议横幅排版
@@ -201,87 +189,137 @@ footer{font-size:0.875em; margin-top:12em; text-align:center;}
         0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
-/* =========================================================
-   导航栏调整
-   避免 Venue & Travel 和 Flyer 挤在一起
-   ========================================================= */
-
+/* Keep all five destinations visible, including on narrow screens. */
 table.navigation {
-    width: 100%;
-    table-layout: fixed;
-    margin-top: 0;
+    border-spacing: 0;
+    margin: 0 0 1.5rem;
 }
-
 td.navigation {
-    padding: 0;
     text-align: center;
+    vertical-align: middle;
 }
-
 td.navigation a {
-    display: block;
-    padding: 13px 5px;
-    font-size: 20px;
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.5rem 0.3rem;
+    box-sizing: border-box;
+    font-size: clamp(1rem, 1.95vw, 1.25rem);
+    line-height: 1.25;
+    color: #865f09;
+}
+td.navigation a.current { color: #2b4f81; }
+td.navigation a:hover { color: #813c54; }
+a:focus-visible { outline: 2px solid #2b4f81; outline-offset: 2px; }
+h2[id] { scroll-margin-top: 1rem; }
+
+@media (max-width: 1100px) {
+    body > .travel-ways, body > .local-travel {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    .conference-title { top: 5%; left: 4%; }
+    .conference-main-title { font-size: clamp(2rem, 5.1vw, 3.375rem); }
+    .conference-subtitle { font-size: clamp(1.35rem, 3.2vw, 2.125rem); }
+    .conference-year { font-size: 1.25rem; }
+    .conference-details { right: 3%; bottom: 5%; font-size: clamp(1rem, 2.3vw, 1.5rem); }
+    h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); }
+    body > p a, footer a { color: #2b4f81; text-decoration-color: currentColor; }
 }
 
-/* =========================================================
-   手机和平板显示
-   ========================================================= */
-
-@media only screen and (max-width: 800px) {
-
-    .conference-title {
-        top: 15px;
-        left: 20px;
+@media (max-width: 700px) {
+    body {
+        --gutter: clamp(1rem, 5vw, 1.75rem);
+        width: auto;
+        margin: 0 var(--gutter) 1.75rem;
+        line-height: 1.6;
     }
 
-    .conference-main-title {
-        font-size: 38px;
+    /* The photo fills the width. Both captions take part in layout so
+       larger type or a long place name can increase the banner height. */
+    .banner {
+        width: auto;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: var(--gutter);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.75rem;
+        min-height: clamp(14rem, 57vw, 20rem);
+        isolation: isolate;
     }
-
-    .conference-subtitle {
-        font-size: 25px;
+    .banner > img, .banner::before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        object-fit: cover;
+        object-position: 52% 56%;
     }
-
-    .conference-year {
-        font-size: 20px;
+    .banner::before {
+        content: "";
+        z-index: -1;
+        background: linear-gradient(155deg, rgba(8,18,33,.72), transparent 58%),
+                    linear-gradient(0deg, rgba(8,18,33,.87), transparent 54%);
     }
-
+    .conference-title, .conference-details {
+        position: static;
+        max-width: 100%;
+        text-shadow: 0 1px 4px rgba(0,0,0,.65);
+    }
+    .conference-main-title { font-size: clamp(1.8rem, 7.8vw, 2.6rem); }
+    .conference-subtitle { font-size: clamp(1.2rem, 5.4vw, 1.75rem); }
+    .conference-year { display: none; } /* The full date below includes 2027. */
     .conference-details {
-        right: 15px;
-        bottom: 15px;
-        max-width: 70%;
-        padding: 8px 10px;
-        font-size: 17px;
+        padding: 0;
+        align-self: end;
+        font-size: 1rem;
+        line-height: 1.35;
+        background: transparent;
     }
+    .conference-details strong { font-size: 1.2em; }
 
+    table.navigation, table.navigation tbody { display: block; }
+    table.navigation {
+        width: auto;
+        margin-inline: calc(-1 * var(--gutter));
+        border-bottom: 1px solid #cbd6e1;
+        background: #fff;
+    }
+    table.navigation tr {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    td.navigation { display: block; min-width: 0; }
+    td.navigation:nth-child(2), td.navigation:nth-child(n+4) { grid-column: span 2; }
+    td.navigation:nth-child(n+4) { border-top: 1px solid #e3e8ee; }
     td.navigation a {
-        padding: 10px 2px;
-        font-size: 15px;
+        height: 100%;
+        min-height: 46px;
+        padding: 0.55rem 0.2rem;
+        color: #25466d;
+        font-size: clamp(0.9rem, 4vw, 1.05rem);
+        font-weight: 600;
     }
-}
-
-@media only screen and (max-width: 550px) {
-
-    .conference-main-title {
-        font-size: 29px;
+    td.navigation a.current {
+        background: #f7eff2;
+        color: #77344c;
+        box-shadow: inset 0 -3px #813c54;
     }
+    td.navigation a:focus-visible { outline-offset: -3px; }
 
-    .conference-subtitle {
-        font-size: 20px;
+    h2, h3 { margin: 1.65rem 0 0.75rem; text-shadow: none; text-wrap: balance; }
+    h2 { font-size: clamp(1.4rem, 6.3vw, 1.7rem); }
+    h3 { font-size: 1.2rem; }
+    p, ul { width: 100%; margin: 0.9rem 0; }
+    body > .travel-ways {
+        width: auto;
+        padding-left: 1.2rem;
     }
-
-    .conference-year {
-        font-size: 17px;
-    }
-
-    .conference-details {
-        font-size: 14px;
-        line-height: 1.25;
-    }
-
-    td.navigation a {
-        font-size: 12px;
-        white-space: normal;
-    }
+    body > .local-travel { width: 100%; }
+    iframe[title^="Map"] { display: block; max-height: 65vw; }
+    footer { margin-top: 2.5rem; line-height: 1.55; text-wrap: pretty; }
 }
