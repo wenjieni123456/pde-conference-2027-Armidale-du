@@ -72,24 +72,13 @@
             padding: 0.68rem 1rem; border-radius: 4px; text-decoration: none; cursor: pointer;
         }
         .submission .action:hover { background: #16385c; color: white; }
-        .submission [hidden] { display: none; }
-        .submission iframe { display: block; width: 100%; height: 1160px; border: none; }
-        .draft-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem 1rem; }
-        .draft-fields label { font-weight: bold; color: #2e445b; }
-        .draft-fields .wide { grid-column: 1 / -1; }
-        .draft-fields input, .draft-fields textarea {
-            display: block; box-sizing: border-box; width: 100%; margin-top: 0.28rem;
-            border: 1px solid #98aabc; border-radius: 4px; padding: 0.55rem 0.65rem;
-            font: 1rem/1.4 'Roboto',sans-serif; color: #263645; background: white;
-        }
-        .draft-fields textarea { resize: vertical; min-height: 9rem; }
-        .draft-fields input:focus, .draft-fields textarea:focus { outline: 2px solid #2b4f81; outline-offset: 1px; }
-        #draft button { margin-top: 1rem; }
+        .submission iframe { display: block; width: 100%; height: 1340px; border: none; }
+        .submission section { min-width: 0; }
         footer { margin-top: 2.5rem; line-height: 1.5; }
         @media (max-width: 820px) {
             body { margin-top: 0.5rem; }
             .submission { grid-template-columns: 1fr; gap: 1.25rem; padding: 0 0.5rem; }
-            .submission iframe { height: 1250px; }
+            .submission iframe { height: 1500px; }
             .conference-title { left: 14px; }
             .conference-main-title { font-size: 27px; }
             .conference-subtitle { font-size: 18px; }
@@ -104,7 +93,6 @@
             .conference-subtitle { font-size: 15px; }
             .conference-year { display: none; }
             .conference-details { font-size: 14px; bottom: 8px; }
-            .draft-fields { grid-template-columns: 1fr; }
             .submission h2 { font-size: 1.55rem; }
             table.navigation, table.navigation tbody { display: block; }
             table.navigation tr { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1rem; }
@@ -209,34 +197,16 @@
     <main class="submission">
         <section aria-labelledby="submission-heading">
             <h2 id="submission-heading">Abstract Submission</h2>
-            <p id="window-status" role="status"></p>
-            <div id="draft" hidden>
-                <p>Prepare your draft here. Nothing is sent or saved online.
-                    Download a copy before leaving this page. You may use LaTeX for formulas.</p>
-                <div class="draft-fields">
-                    <label>Presenter’s full name<input type="text" autocomplete="name"></label>
-                    <label>University or institution<input type="text" autocomplete="organization"></label>
-                    <label class="wide">Email address<input type="email" autocomplete="email"></label>
-                    <label class="wide">Title of the talk<input type="text"></label>
-                    <label class="wide">Abstract<textarea rows="7"></textarea></label>
-                </div>
-                <button type="button" class="action" id="save-draft">Download draft (.txt)</button>
-            </div>
-            <div id="online"></div>
-            <template id="form-embed">
-                <iframe title="Submit an abstract for Nonlinear PDEs and Applications 2027"
-                        src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u&amp;embed=true" allowfullscreen></iframe>
-            </template>
-            <noscript>
-                <p><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u">Open the submission form</a>.</p>
-            </noscript>
+            <p>Complete the five fields below and select <strong>Submit</strong> at the end of the form.
+                <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a></p>
+            <iframe title="Submit an abstract for Nonlinear PDEs and Applications 2027"
+                    src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u&amp;embed=true" allowfullscreen></iframe>
         </section>
 
         <aside aria-label="Dates and alternative submission">
             <h3>Submission dates</h3>
-            <p>Opens<br><strong><time datetime="2026-12-20T00:00:00+11:00">20 December 2026</time></strong></p>
+            <p>Opening date<br><strong><time datetime="2026-12-16T00:00:00+11:00">16 December 2026</time></strong></p>
             <p>Deadline<br><strong><time datetime="2027-05-31T23:59:00+10:00">31 May 2027, 11:59 pm</time></strong><br>Armidale time</p>
-            <p id="direct-link" hidden><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a></p>
             <h3>Submit by email</h3>
             <p>If you cannot submit online, please email your name, affiliation, talk title
                 and abstract to the organising committee.</p>
@@ -248,55 +218,6 @@
             </ul>
         </aside>
     </main>
-    <script>
-        const [opens, deadline] = Array.from(document.querySelectorAll('.submission time'),
-            time => Date.parse(time.dateTime));
-        const draft = document.getElementById('draft');
-        const fields = Array.from(draft.querySelectorAll('input, textarea'));
-        const statusLine = document.getElementById('window-status');
-        const online = document.getElementById('online');
-        const direct = document.getElementById('direct-link');
-
-        function showSubmission() {
-            const now = Date.now();
-            if (now < opens) {
-                draft.hidden = false;
-                statusLine.textContent = 'Online submission opens on 20 December 2026. These fields are for drafting only.';
-                setTimeout(showSubmission, Math.min(opens - now, 86400000));
-                return;
-            }
-            // Preserve drafts if the submission window opens while this tab is in use.
-            const keepDraft = fields.some(field => field.value.trim());
-            draft.hidden = !keepDraft;
-            if (now >= deadline + 60000) {
-                statusLine.hidden = false;
-                statusLine.textContent = 'Online submissions have closed.';
-                direct.hidden = true;
-                return;
-            }
-            if (keepDraft) {
-                statusLine.textContent = 'Submissions are open. Copy your draft into the official form below to submit it.';
-            } else {
-                statusLine.hidden = true;
-            }
-            direct.hidden = false;
-            setTimeout(showSubmission, Math.min(deadline + 60000 - now, 86400000));
-            if (!online.firstChild) {
-                online.append(document.getElementById('form-embed').content.cloneNode(true));
-            }
-        }
-
-        document.getElementById('save-draft').addEventListener('click', () => {
-            const text = fields.map(field => field.labels[0].textContent.trim() + '\n' + field.value).join('\n\n');
-            const blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
-            const download = document.createElement('a');
-            download.href = URL.createObjectURL(blob);
-            download.download = 'Armidale-2027-abstract.txt';
-            download.click();
-            setTimeout(() => URL.revokeObjectURL(download.href), 15000);
-        });
-        showSubmission();
-    </script>
 
 
     <!-- =========================================================
