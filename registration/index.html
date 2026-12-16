@@ -20,7 +20,7 @@
     <link rel="stylesheet"
           type="text/css"
           media="all"
-          href="../assets/main.css">
+          href="../assets/main.css?v=20261216-2">
 
     <!-- 让网页在手机和平板上正常显示 -->
     <meta name="viewport"
@@ -39,21 +39,22 @@
     <!-- 浏览器标签页上显示的标题 -->
     <title>Abstract Submission | Nonlinear PDEs and Applications 2027</title>
     <style>
-        body { width: min(1000px, 96%); margin: 1.5rem auto; }
-        .banner > img { height: 140px; object-fit: cover; object-position: center bottom; }
-        .banner::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(0,0,0,.36), transparent 55%);
+        @media (min-width: 701px) {
+            body { width: min(1000px, 96%); margin: 1.5rem auto; }
+            .banner > img { height: 140px; object-fit: cover; object-position: center bottom; }
+            .banner::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, rgba(0,0,0,.36), transparent 55%);
+            }
+            .conference-title { top: 18px; left: 24px; }
+            .conference-main-title { font-size: 36px; }
+            .conference-subtitle { font-size: 23px; }
+            .conference-year { font-size: 18px; }
+            .conference-details { right: 20px; bottom: 16px; font-size: 18px; }
         }
-        .conference-title { top: 18px; left: 24px; }
-        .conference-main-title { font-size: 36px; }
-        .conference-subtitle { font-size: 23px; }
-        .conference-year { font-size: 18px; }
-        .conference-details { right: 20px; bottom: 16px; font-size: 18px; }
         table.navigation { margin-bottom: 1rem; }
-        td.navigation a { font-size: clamp(0.76rem, 1.86vw, 1.25rem); white-space: normal; line-height: 1.25; }
         .submission { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; }
         .submission h2, .submission h3 { margin: 0 0 0.65rem; line-height: 1.22; text-shadow: none; }
         .submission h2 { font-size: 1.75rem; }
@@ -75,29 +76,69 @@
         .submission iframe { display: block; width: 100%; height: 1340px; border: none; }
         .submission section { min-width: 0; }
         footer { margin-top: 2.5rem; line-height: 1.5; }
-        @media (max-width: 820px) {
-            body { margin-top: 0.5rem; }
-            .submission { grid-template-columns: 1fr; gap: 1.25rem; padding: 0 0.5rem; }
-            .submission iframe { height: 1500px; }
-            .conference-title { left: 14px; }
-            .conference-main-title { font-size: 27px; }
-            .conference-subtitle { font-size: 18px; }
-            .conference-details { font-size: 15px; right: 12px; padding: 6px 8px; }
-            table.navigation tr { line-height: 1; }
-            td.navigation a { font-size: clamp(0.76rem, 2.05vw, 1rem); padding: 10px 2px; }
+        .submission [hidden] { display: none; }
+        .submission .methods {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid #c4d1dd;
+            margin: 0 0 1rem;
         }
-        @media (max-width: 520px) {
-            .banner > img { height: 152px; }
-            .conference-title { top: 9px; }
-            .conference-main-title { font-size: 21px; }
-            .conference-subtitle { font-size: 15px; }
-            .conference-year { display: none; }
-            .conference-details { font-size: 14px; bottom: 8px; }
-            .submission h2 { font-size: 1.55rem; }
-            table.navigation, table.navigation tbody { display: block; }
-            table.navigation tr { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1rem; }
-            td.navigation { width: auto; }
-            td.navigation a { padding: 8px 0; font-size: 0.875rem; }
+        .methods button {
+            flex: 1;
+            padding: 0.65rem 0.25rem;
+            min-height: 48px;
+            background: transparent;
+            color: #25466d;
+            font-weight: bold;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .methods button[aria-pressed="true"] {
+            border-color: #813c54;
+            color: #77344c;
+            background: #f7eff2;
+        }
+        .methods button:hover { background: #edf2f7; }
+        .submission button:focus-visible,
+        .submission input:focus, .submission textarea:focus {
+            outline: 2px solid #2b4f81;
+            outline-offset: 2px;
+        }
+        .submission .email-fields { display: grid; gap: 0.9rem; }
+        .submission label { display: block; color: #303f54; font-weight: bold; }
+        .submission input, .submission textarea {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 0.25rem;
+            padding: 0.6rem 0.7rem;
+            border: 1px solid #91a3b5;
+            border-radius: 4px;
+            color: #273341;
+            background: white;
+            font-size: 1rem;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .submission textarea { resize: vertical; }
+        .submission .email-fields button { justify-self: start; }
+        .submission #draft { margin-top: 1.25rem; border-top: 1px solid #c4d1dd; padding-top: 1rem; }
+        .submission #draft textarea { margin-bottom: 0.8rem; }
+        .submission #draft .action { margin: 0 0.5rem 0.7rem 0; }
+        @media (max-width: 820px) {
+            .submission { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+            .submission iframe { height: 1500px; }
+        }
+        @media (max-width: 700px) {
+            .banner { min-height: 0; gap: 0.75rem; padding-block: 0.875rem; }
+            .conference-main-title { font-size: 1.55rem; }
+            .conference-subtitle { font-size: 1.05rem; }
+            .conference-details { font-size: 0.9rem; }
+            .submission h2 { font-size: 1.5rem; }
+            .submission iframe {
+                margin-inline: calc(-1 * var(--gutter));
+                width: calc(100% + 2 * var(--gutter));
+            }
         }
     </style>
 </head>
@@ -197,20 +238,61 @@
     <main class="submission">
         <section aria-labelledby="submission-heading">
             <h2 id="submission-heading">Abstract Submission</h2>
-            <p>Complete the five fields below and select <strong>Submit</strong> at the end of the form.
-                <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a></p>
-            <iframe title="Submit an abstract for Nonlinear PDEs and Applications 2027"
+            <div class="methods" role="group" aria-label="Submission method" hidden>
+                <button type="button" aria-controls="online" aria-pressed="true">Online form</button>
+                <button type="button" aria-controls="email" aria-pressed="false">Submit by email</button>
+            </div>
+            <div id="online">
+                <p>Complete the five fields below and select <strong>Submit</strong>. If the form is blocked,
+                    <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u" target="_blank" rel="noopener noreferrer">open it in a new tab</a>
+                    or <a href="#email-instructions" id="email-link">submit by email</a>.</p>
+                <iframe title="Submit an abstract for Nonlinear PDEs and Applications 2027"
                     src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=T0wQPvKOFE2D2L19O0a421n_5fzQ3XxItkW5mWTrEr5UM1hIWTBZM0ZISk9YSFFLV0hXQlpJV0VHRC4u&amp;embed=true" allowfullscreen></iframe>
+            </div>
+            <div id="email" hidden>
+                <p>Fill in all five fields to prepare an email for the organising committee.
+                    Review the draft and select <strong>Send</strong> in your email app to complete your submission.</p>
+                <form class="email-fields" id="email-form" method="post">
+                    <label>Presenter’s full name
+                        <input id="presenter" autocomplete="name" required>
+                    </label>
+                    <label>University or institution
+                        <input id="affiliation" autocomplete="organization" required>
+                    </label>
+                    <label>Email address
+                        <input type="email" id="address" autocomplete="email" required>
+                    </label>
+                    <label>Title of the talk
+                        <input id="talk" required>
+                    </label>
+                    <label>Abstract
+                        <textarea id="abstract" rows="7" required></textarea>
+                    </label>
+                    <button class="action" type="submit">Prepare email</button>
+                </form>
+                <div id="draft" hidden>
+                    <h3 tabindex="-1">Review your draft</h3>
+                    <p id="review-note">Nothing has been sent yet. Open your email app, check that the full abstract is included and select <strong>Send</strong>.</p>
+                    <p>For long abstracts or webmail, copy the draft below and paste it into an email to
+                        <strong>ydu@une.edu.au, wni2@une.edu.au, zma20@une.edu.au</strong>.</p>
+                    <label>Email draft
+                        <textarea rows="8" id="draft-text" readonly></textarea>
+                    </label>
+                    <a class="action" id="open-email">Open email app</a>
+                    <button class="action" id="copy-email" type="button">Copy draft</button>
+                    <p id="draft-status" role="status"></p>
+                </div>
+            </div>
         </section>
 
         <aside aria-label="Dates and alternative submission">
             <h3>Submission dates</h3>
             <p>Opening date<br><strong><time datetime="2026-12-16T00:00:00+11:00">16 December 2026</time></strong></p>
             <p>Deadline<br><strong><time datetime="2027-05-31T23:59:00+10:00">31 May 2027, 11:59 pm</time></strong><br>Armidale time</p>
-            <h3>Submit by email</h3>
+            <h3 id="email-instructions">Submit by email</h3>
             <p>If you cannot submit online, please email your name, affiliation, talk title
                 and abstract to the organising committee.</p>
-            <a class="action" href="mailto:ydu@une.edu.au,wni2@une.edu.au,zma20@une.edu.au?subject=Armidale%202027%20%E2%80%93%20Abstract%20submission&amp;body=Presenter%3A%20%0D%0AUniversity%20or%20institution%3A%20%0D%0AEmail%3A%20%0D%0ATitle%20of%20the%20talk%3A%20%0D%0A%0D%0AAbstract%3A%0D%0A">Email the committee</a>
+            <a id="committee-mail" class="action" href="mailto:ydu@une.edu.au,wni2@une.edu.au,zma20@une.edu.au?subject=Armidale%202027%20%E2%80%93%20Abstract%20submission&amp;body=Presenter%3A%20%0D%0AUniversity%20or%20institution%3A%20%0D%0AEmail%3A%20%0D%0ATitle%20of%20the%20talk%3A%20%0D%0A%0D%0AAbstract%3A%0D%0A">Email the committee</a>
             <ul>
                 <li>Yihong Du<a href="mailto:ydu@une.edu.au">ydu@une.edu.au</a></li>
                 <li>Wenjie Ni<a href="mailto:wni2@une.edu.au">wni2@une.edu.au</a></li>
@@ -218,6 +300,83 @@
             </ul>
         </aside>
     </main>
+    <script>
+    (() => {
+        const byId = id => document.getElementById(id);
+        const methods = document.querySelector('.methods');
+        const emailForm = byId('email-form');
+        const draft = byId('draft');
+        const message = byId('draft-text');
+        const status = byId('draft-status');
+
+        function showMethod(id) {
+            for (const button of methods.querySelectorAll('button')) {
+                const panel = byId(button.getAttribute('aria-controls'));
+                panel.hidden = panel.id !== id;
+                button.setAttribute('aria-pressed', String(!panel.hidden));
+            }
+        }
+        methods.hidden = false;
+        for (const button of methods.querySelectorAll('button')) {
+            button.addEventListener('click', () => showMethod(button.getAttribute('aria-controls')));
+        }
+        byId('email-link').addEventListener('click', event => {
+            event.preventDefault();
+            showMethod('email');
+            byId('presenter').focus();
+        });
+
+        // Keep the draft in this page. Only the visitor can send it in their email app.
+        emailForm.addEventListener('input', event => {
+            event.target.setCustomValidity('');
+            draft.hidden = true;
+            byId('open-email').removeAttribute('href');
+            message.value = '';
+        });
+        emailForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const fields = ['presenter', 'affiliation', 'address', 'talk', 'abstract'].map(byId);
+            const empty = fields.find(field => !field.value.trim());
+            if (empty) {
+                empty.setCustomValidity('Please complete this field.');
+                empty.reportValidity();
+                return;
+            }
+            const [name, affiliation, email, title, abstract] = fields.map(field => field.value.trim());
+            const subject = 'Armidale 2027 – Abstract submission';
+            const body = [
+                'Presenter: ' + name, 'University or institution: ' + affiliation,
+                'Email: ' + email, 'Title of the talk: ' + title, '',
+                'Abstract:', abstract
+            ].join('\n');
+            message.value = 'Subject: ' + subject + '\n\n' + body;
+            const mail = byId('committee-mail').getAttribute('href').split('?')[0];
+            const url = mail + '?subject=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+            const open = byId('open-email');
+            // Some email apps truncate long links. Always keep a plain-text copy available.
+            const longDraft = url.length > 1800;
+            open.href = longDraft ? mail + '?subject=' + encodeURIComponent(subject) : url;
+            open.textContent = longDraft ? 'Open addressed email' : 'Open email app';
+            byId('review-note').textContent = longDraft
+                ? 'Copy the full draft first. Open the addressed email, paste your draft and select Send. The link only fills in the recipients and subject for long abstracts.'
+                : 'Nothing has been sent yet. Open your email app, check that the full abstract is included and select Send.';
+            status.textContent = '';
+            draft.hidden = false;
+            draft.querySelector('h3').focus();
+        });
+        byId('copy-email').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(message.value);
+                status.textContent = 'Draft copied. Paste it into your email and select Send.';
+            } catch {
+                message.focus();
+                message.select();
+                status.textContent = 'Copy the selected text, paste it into your email and select Send.';
+            }
+        });
+    })();
+    </script>
 
 
     <!-- =========================================================
