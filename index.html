@@ -9,7 +9,7 @@
     <link rel="shortcut icon" type="image/png" href="assets/favicon.png"/>
 
     <!-- 网站的主要排版文件 -->
-    <link rel="stylesheet" type="text/css" media="all" href="assets/main.css?v=20261216-2"/>
+    <link rel="stylesheet" type="text/css" media="all" href="assets/main.css?v=20261221-1"/>
 
     <!-- 让网站在手机上正常显示 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,39 +28,13 @@
     <!-- 修改：浏览器标签页上显示的会议名称 -->
     <title>Nonlinear PDEs and Applications 2027</title>
     <style>
-        .topics, .speakers, .speaker-note {
+        .topics {
             width: 90%;
         }
 
         .topics li {
             list-style: disc inside;
             padding: 3px 0;
-        }
-
-        .speakers {
-            columns: 2 24rem;
-            column-gap: 3rem;
-        }
-
-        .speakers li {
-            break-inside: avoid;
-            padding: 10px 0;
-            border-top: 1px solid #dce2e9;
-            line-height: 1.45;
-        }
-
-        .speakers strong {
-            display: block;
-            color: #2b4f81;
-            font-size: 1.1em;
-        }
-
-        .speakers sup, .speaker-note strong {
-            color: #813c54;
-        }
-
-        .speakers sup {
-            margin-left: 0.2em;
         }
 
         .conference-info {
@@ -124,12 +98,9 @@
         .conference-dates th { font-weight: bold; }
 
         @media (max-width: 700px) {
-            .speakers { columns: 1; }
-            .topics, .speakers, .speaker-note, .conference-info { width: 100%; }
+            .topics, .conference-info { width: 100%; }
             .topics li { list-style-position: outside; margin-left: 1.2rem; }
             .topics li::marker { color: #813c54; }
-            .speakers li { padding-block: 0.8rem; }
-            .speakers strong { margin-bottom: 0.15rem; }
             .contacts li { align-items: center; padding-block: 0.35rem; }
             .conference-info { grid-template-columns: minmax(0, 1fr); }
             .conference-info p, .contacts li { font-size: 1rem; }
@@ -313,7 +284,6 @@
         <li><strong>Thomas Giletti<sup title="To be confirmed">※</sup></strong> Université Clermont Auvergne</li>
         <li><strong>Quentin Griette<sup title="To be confirmed">※</sup></strong> Université Le Havre Normandie</li>
         <li><strong>Changfeng Gui</strong> University of Macau</li>
-        <li><strong>Gaoyue Guo<sup title="To be confirmed">※</sup></strong> CentraleSupélec, Université Paris-Saclay</li>
         <li><strong>Hongjun Guo<sup title="To be confirmed">※</sup></strong> Tongji University</li>
         <li><strong>Zihua Guo</strong> Monash University</li>
         <li><strong>Yuki Kaneko</strong> Kanto Gakuin University</li>
